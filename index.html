@@ -52,10 +52,10 @@
     var body=el('div'), last=recs[0];
     body.appendChild(el('h2','name',w.name));
     var wrap=el('div','hist'), table=el('table'), thead=el('thead'), head=el('tr'), tbody=el('tbody');
-    var cols=['날짜','가격','용량','비고']; if(multi) cols.splice(1,0,'나라');
+    var cols=['가격','용량','비고']; if(multi) cols.unshift('나라');
     cols.forEach(function(h){ head.appendChild(el('th','',h)); }); thead.appendChild(head);
     (open[w.key] ? recs : recs.slice(0,LIMIT)).forEach(function(r){
-      var tr=el('tr'); tr.appendChild(el('td','d',r.date)); if(multi) tr.appendChild(el('td','c',r.country||''));
+      var tr=el('tr'); if(multi) tr.appendChild(el('td','c',r.country||''));
       tr.appendChild(el('td','p',fmtPrice(r.price,r.currency)));
       tr.appendChild(el('td','v',fmtVol(r.volume_ml))); tr.appendChild(el('td','',r.note||''));
       tbody.appendChild(tr);
