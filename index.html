@@ -70,7 +70,7 @@
       var tr=el('tr'); if(multi) tr.appendChild(el('td','c',r.country||''));
       tr.appendChild(el('td','p',fmtPrice(r.price,r.currency)));
       var sp=splitAbv(r.note);
-      tr.appendChild(el('td','v',fmtVol(r.volume_ml))); tr.appendChild(el('td','v',sp.abv)); tr.appendChild(el('td','',sp.note));
+      tr.appendChild(el('td','v',fmtVol(r.volume_ml))); tr.appendChild(el('td','v',sp.abv||'-')); tr.appendChild(el('td','',sp.note));
       tbody.appendChild(tr);
     });
     table.appendChild(thead); table.appendChild(tbody); wrap.appendChild(table); body.appendChild(wrap);
