@@ -73,7 +73,7 @@
     var list=words.length ? pool.filter(function(w){ return words.every(function(t){ return w.key.indexOf(t)>=0; }); }) : pool;
     var box=$('results'); box.textContent=''; list.forEach(function(w){ box.appendChild(card(w)); });
     var total=pool.reduce(function(n,w){ return n+w.records.filter(inCountry).length; },0);
-    $('count').textContent = words.length ? '검색 결과 '+list.length+'종' : (country?country+' · ':'')+'위스키 '+pool.length+'종 · 가격 기록 '+total+'건';
+    $('count').textContent = words.length ? '검색 결과 '+list.length+'종' : '';
     var empty=$('empty'); empty.hidden=list.length>0;
     empty.textContent = WHISKIES.length ? country+'에서 "'+$('q').value.trim()+'"에 해당하는 기록이 아직 없습니다. 철자를 줄여서 다시 검색해 보세요.' : '아직 등록된 기록이 없습니다.';
   }
